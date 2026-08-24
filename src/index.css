@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
+  --font-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+
+  --color-night-950: #05070d;
+  --color-night-900: #070b14;
+  --color-night-850: #0a101d;
+  --color-night-800: #0d1524;
+  --color-night-700: #131d31;
+  --color-night-600: #1b2840;
+  --color-line: #1e2b45;
+  --color-line-soft: #16213a;
+
+  --color-fog: #8b98b0;
+  --color-fog-dim: #5c6880;
+  --color-snow: #eaf0fa;
+
+  --color-lime: #c9f24b;
+  --color-lime-deep: #a5cc26;
+  --color-tang: #ff7a45;
+  --color-tang-deep: #e05a28;
+  --color-ice: #5fe0e8;
+  --color-star: #ffd24a;
+  --color-loss: #ff5d73;
+
+  --shadow-pop: 0 20px 60px -20px rgba(201, 242, 75, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-night-900);
+  color: var(--color-snow);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-night-900);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-night-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-night-600);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lime-deep);
+}
+
+/* ---------- ambient background ---------- */
+
+.bg-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(139, 152, 176, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 152, 176, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+}
+
+.glow-lime {
+  background: radial-gradient(circle, rgba(201, 242, 75, 0.16) 0%, transparent 62%);
+}
+.glow-tang {
+  background: radial-gradient(circle, rgba(255, 122, 69, 0.13) 0%, transparent 62%);
+}
+.glow-ice {
+  background: radial-gradient(circle, rgba(95, 224, 232, 0.11) 0%, transparent 62%);
+}
+
+.noise-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.045;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes marquee-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-x 36s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-slow {
+  animation-duration: 55s;
+}
+
+@keyframes float-y {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--tilt, 0deg));
+  }
+}
+.float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+@keyframes coin-spin {
+  0%, 100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+}
+.coin-spin {
+  animation: coin-spin 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes blink-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.blink-dot {
+  animation: blink-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes dash-draw {
+  from {
+    stroke-dashoffset: 1400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.chart-draw {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: dash-draw 5s ease-out forwards;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 242, 75, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(201, 242, 75, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 242, 75, 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-in {
+  animation: modal-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes rise-fade {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-fade {
+  animation: rise-fade 0.7s ease-out both;
+}
+
+/* ---------- scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- ticker tape ---------- */
+
+.ticker-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* ---------- misc ---------- */
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(139, 152, 176, 0.5);
+  color: transparent;
+}
+
+.marker-lime {
+  background: linear-gradient(104deg, rgba(201, 242, 75, 0) 0.5%, rgba(201, 242, 75, 0.9) 3%, rgba(201, 242, 75, 0.9) 97%, rgba(201, 242, 75, 0) 99%);
+  color: var(--color-night-900);
+  padding: 0 0.18em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.card-tilt {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.1), box-shadow 0.45s ease, border-color 0.3s ease;
+}
+.card-tilt:hover {
+  transform: translateY(-6px) rotate(0deg) !important;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.65);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 60px var(--color-night-800) inset;
+  -webkit-text-fill-color: var(--color-snow);
+  caret-color: var(--color-snow);
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .chart-draw {
+    stroke-dashoffset: 0;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
